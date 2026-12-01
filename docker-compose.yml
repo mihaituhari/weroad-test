@@ -28,6 +28,7 @@ services:
       - KIBANA_INTERNAL_URL=http://kibana:5601
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
       - ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
     ports: ["3000:3000"]
     depends_on:
       elasticsearch: { condition: service_healthy }

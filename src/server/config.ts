@@ -10,6 +10,7 @@ export const config = {
   llmTimeoutMs: Number(env.LLM_TIMEOUT_MS ?? 10000), // then the rules parser answers
   shiftDates: env.SHIFT_DATES !== 'false',
   dailyLlmBudgetUsd: Number(env.DAILY_LLM_BUDGET_USD ?? 5), // past this, the assistant uses the rule-based parser
+  adminPassword: env.ADMIN_PASSWORD || null, // HTTP Basic auth on /admin and /api/admin; unset = open (local dev)
   version: (env.RAILWAY_GIT_COMMIT_SHA ?? env.APP_VERSION ?? 'dev').slice(0, 7),
   embeddingModel: 'Xenova/all-MiniLM-L6-v2',
   modelCacheDir: env.MODEL_CACHE_DIR ?? '.cache/models',

@@ -60,7 +60,7 @@ Public:
 
 Demo scripts (`src/shared/examples.ts`) are imported by the SPA directly; no endpoint.
 
-Admin (no auth — demo only):
+Admin (HTTP Basic auth when `ADMIN_PASSWORD` is set — any username; unset = open, local dev only):
 - `GET /api/admin/trips?q=` → `Trip[]`, `GET /api/admin/trips/:id` → `Trip & { faqs: Faq[] }`
 - `POST /api/admin/trips` (Trip without id → id assigned), `PUT /api/admin/trips/:id`, `DELETE /api/admin/trips/:id`
 - `GET /api/admin/faqs?destination=` → `Faq[]`, `POST /api/admin/faqs`, `PUT /api/admin/faqs/:id`, `DELETE /api/admin/faqs/:id`

@@ -104,7 +104,7 @@ A/B test by session: classic search vs classic + assistant.
 ## Risks and next steps
 
 **Risks I accepted for a demo, and what production needs:**
-- **The backoffice has no auth** (by request). On a public URL anyone could edit or reset the catalog. For deploys: an optional admin token on write routes, plus a scheduled catalog restore.
+- **The backoffice has one shared password** (`ADMIN_PASSWORD`, HTTP Basic auth on `/admin` and the admin API), not user accounts. Production needs SSO and per-person audit logs.
 - **Elasticsearch and Kibana run without security.** Locally they're bound to 127.0.0.1. On Railway, ES must stay on the private network, and Kibana needs either security (`ELASTIC_PASSWORD` + `kibana_system`) or no public domain. `/admin` covers the stats either way.
 - **LLM abuse.** Assistant turns are rate-limited per visitor (20 per 5 minutes). A daily spend cap, counted in-process and including timeouts, falls back to the rules parser. Request bodies and fields have size limits.
 - **Privacy.** Emails and phone numbers are redacted in messages, history, state text and feedback comments before the LLM and the log. Next: a retention policy on the log (e.g. 30 days).

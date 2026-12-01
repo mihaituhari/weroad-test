@@ -41,7 +41,7 @@ Live demo: **https://weroad-trip-assistant.up.railway.app** (backoffice at `/adm
 
 | Service | Source | Notes |
 |---|---|---|
-| `app` | repo root `Dockerfile` | 1 GB / 1 vCPU, healthcheck `/api/health`, variables `ES_URL=http://${{elasticsearch.RAILWAY_PRIVATE_DOMAIN}}:9200`, `PORT=3000`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` |
+| `app` | repo root `Dockerfile` | 1 GB / 1 vCPU, healthcheck `/api/health`, variables `ES_URL=http://${{elasticsearch.RAILWAY_PRIVATE_DOMAIN}}:9200`, `PORT=3000`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `ADMIN_PASSWORD` |
 | `elasticsearch` | `deploy/elasticsearch/` | ES 9.5.5, private network only, 1 GB volume at `/esdata`, 512 MB heap (`ES_JAVA_OPTS`), 1.5 GB / 1 vCPU |
 
 Redeploy from this directory:
@@ -61,6 +61,7 @@ Kibana is not deployed (it would be a public console without auth); `/admin` has
 |---|---|---|
 | `ANTHROPIC_API_KEY` | – | Enables the LLM interpreter |
 | `ANTHROPIC_MODEL` | `claude-sonnet-5-5` | See the model comparison in `docs/DECISIONS.md` |
+| `ADMIN_PASSWORD` | – | Protects `/admin` and the admin API (browser login prompt, any username). Unset = open, local dev only |
 | `LLM_TIMEOUT_MS` | `10000` | After this the rule-based parser answers |
 | `DAILY_LLM_BUDGET_USD` | `5` | Past this, the assistant uses the rule-based parser |
 | `ES_URL` | `http://localhost:9200` | |
